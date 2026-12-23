@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.settle402.dev; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>settle402 — Batch Settlement for x402 Micro-Payments on Base</title>
   <meta name="description" content="Batch settle thousands of x402 micro-payments in a single transaction on Base. Reduce settlement costs by 98% with Multicall3. Free API key, no signup.">
@@ -9,15 +11,17 @@
 
   <!-- Open Graph -->
   <meta property="og:title" content="settle402 — Batch Settlement for x402 Micro-Payments">
-  <meta property="og:description" content="Settle 1,000 x402 payments in one transaction for $0.10. No custom contracts. Instant API key.">
+  <meta property="og:description" content="Compare illustrative batch and individual settlement costs for x402 payments on Base.">
   <meta property="og:url" content="https://settle402.dev">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="settle402">
 
+  <meta property="og:image" content="https://settle402.dev/share.png">
+  <meta name="twitter:image" content="https://settle402.dev/share.png">
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="settle402 — Batch Settlement for x402 Micro-Payments">
-  <meta name="twitter:description" content="Settle 1,000 x402 payments in one transaction for $0.10. No custom contracts. Instant API key.">
+  <meta name="twitter:description" content="Compare illustrative batch and individual settlement costs for x402 payments on Base.">
 
   <link rel="canonical" href="https://settle402.dev">
 
@@ -45,9 +49,6 @@
   }
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -105,7 +106,7 @@
     nav a:hover { color: var(--text); }
     .nav-links { display: flex; gap: 24px; align-items: center; }
     .btn-primary {
-      background: var(--accent);
+      background: #205cc7;
       color: white;
       padding: 8px 16px;
       border-radius: 6px;
@@ -114,7 +115,7 @@
       text-decoration: none;
       transition: background 0.2s;
     }
-    .btn-primary:hover { background: var(--accent-dim); color: white; }
+    .btn-primary:hover { background: #154aa7; color: white; }
 
     /* Hero */
     .hero {
@@ -149,8 +150,8 @@
       text-decoration: none;
       transition: all 0.2s;
     }
-    .btn-large.primary { background: var(--accent); color: white; }
-    .btn-large.primary:hover { background: var(--accent-dim); }
+    .btn-large.primary { background: #205cc7; color: white; }
+    .btn-large.primary:hover { background: #154aa7; }
     .btn-large.secondary {
       background: var(--surface);
       color: var(--text);
@@ -348,7 +349,8 @@
       color: var(--text-muted);
       font-size: 14px;
     }
-    footer a { color: var(--accent); text-decoration: none; }
+    footer a { color: #86bdff; text-decoration: underline; }
+    .code-body:focus-visible { outline: 2px solid #86bdff; outline-offset: -3px; }
     footer a:hover { text-decoration: underline; }
 
     @media (max-width: 640px) {
@@ -358,7 +360,7 @@
       .chain-grid { grid-template-columns: 1fr 1fr; }
       .comparison-card .big-number { font-size: 36px; }
     }
-  </style>
+</style>
 </head>
 <body>
 
@@ -371,6 +373,7 @@
     </div>
   </div>
 </nav>
+<main>
 
 <section class="hero">
   <div class="container">
@@ -481,7 +484,7 @@ Per-auth results + revert reasons
     </div>
     <div class="code-block">
       <div class="code-header">1. Send a batch</div>
-      <div class="code-body">curl <span class="flag">-X</span> POST https://api.settle402.dev/settle \
+      <div class="code-body" tabindex="0">curl <span class="flag">-X</span> POST https://api.settle402.dev/settle \
   <span class="flag">-H</span> <span class="string">"Content-Type: application/json"</span> \
   <span class="flag">-H</span> <span class="string">"X-Settler-Token: your-api-key"</span> \
   <span class="flag">-d</span> <span class="string">'{ "authorizations": [...] }'</span></div>
@@ -489,7 +492,7 @@ Per-auth results + revert reasons
     <br>
     <div class="code-block">
       <div class="code-header">2. Get per-auth results</div>
-      <div class="code-body"><span class="string">{
+      <div class="code-body" tabindex="0"><span class="string">{
   "status": "settled",
   "total_submitted": 1000,
   "total_succeeded": 998,
@@ -516,6 +519,7 @@ Per-auth results + revert reasons
   </div>
 </section>
 
+</main>
 <footer>
   <div class="container">
     <p><a href="mailto:sean@settle402.dev">sean@settle402.dev</a></p>
@@ -531,6 +535,7 @@ async function generateKey() {
   try {
     const resp = await fetch('https://api.settle402.dev/keys', { method: 'POST' });
     const data = await resp.json();
+    if (!resp.ok || typeof data?.key !== 'string' || !data.key.trim()) throw new Error('Key unavailable');
     document.getElementById('key-value').textContent = data.key;
     document.getElementById('key-result').style.display = 'block';
     btn.style.display = 'none';
