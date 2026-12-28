@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: node --test .github/privacy.test.mjs
+      - run: node .github/business-identity.mjs landing
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
